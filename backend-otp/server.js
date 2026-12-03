@@ -1,47 +1,45 @@
 const express = require('express');
 const cors = require('cors');
+const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// MAPA DE IBANS COM NOMES (adiciona ou remove linhas aqui pelo GitHub)
-const registroIBAN = {
-    'AO06004000003236179710161': 'RAFAEL DO NASCIMENTO SANGOYA',
-    'AO06004000002527806110118': 'RUFINA MATILDE SERAFIM',
-    'AO06000600008927784630149': 'ROSAF-MR-PRESTAÇÃO DE SERVIÇOS. LDA',
-    'AO06004000006310062010120': 'SUZETHCLIANA QUINTAS',
-    'AO06000600006633987230177': 'JULIA ELIANY VIEIRA BINGO BINGO',
-    'AO06005800000801451810143': 'C GOLA COMERCIAL SU LDA',
-    'AO06004000000035581410247': 'MABOQUE GESTAO EMPREENDIMENTOS',
-    'AO06004000008916367610129': 'A G P FILHOS LDA',
-    'AO06006600000001417001526': 'CHIK CHIK GESTAO HOTEIS LIMITADA',
-    'AO06000600001729230730177': 'HOTEL PRESIDENTE S.A.R.L',
-    'AO06006600000194393110169': 'DAVID ZAU',
-    'AO06004700002876202610255': 'AGROSAPI COM PREST DE SERV IMP E EXP SU',
-    'AO06004000002140807510376': 'AGROSAPI COMERCIO PREST SERV SU LDA',
-    'AO06004700002856904910141': 'GRUPO IMACI-COMERCIO GERAL IMP E EXP LDA',
-    'AO06004000002046781110075': 'GRUPO IMACI COMERCIO GERAL IMP E EXP LDA',
-    'AO06004400002198312710185': 'SOCIEDADE SIX AND SEVEN LDA NOVO HOTEL',
-    'AO06004000006515340510132': 'DEIRO JAMBA DA SILVEIRA',
-    'AO06004000006037603110234': 'DOMINGOS MONTEIRO SACHILOMBO',
-    'AO06004000005557077910160': 'CHIK CHIK GESTAO HOTEIS LDA',
-};
+// Inicializar o Supabase com as variáveis de ambiente da Vercel
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_KEY;
+const supabase = createClient(supabaseUrl, supabaseKey);
 
+// Rota de teste inicial
 app.get('/', (req, res) => {
-    res.send('Servidor Multicaixa ativo na Vercel!');
+    res.send('Servidor Multicaixa ativo na Vercel com Supabase!');
 });
 
-app.get('/api/ibans', (req, res) => {
-    res.json({
-        sucesso: true,
-        ibans: registroIBAN,
-    });
+// Rota GET para listar todos os IBANs da base de dados
+app.get('/api/ibans', async (req, res) => {
+    try {
+        const { data, error } = await supabase.from('ibans').select('*');
+        if (error) throw error;
+        res.json(data);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
 });
 
-if (require.main === module) {
-    const PORT = process.env.PORT || 3000;
-    app.listen(PORT, () => console.log(`Servidor ativo na porta ${PORT}`));
-}
+// Rota POST para adicionar um novo IBAN à base de dados
+app.post('/api/ibans', async (req, res) => {
+    const { iban, titular } = req.body;
+    try {
+        const { data, error } = await supabase
+            .from('ibans')
+            .insert([{ iban, titular }]);
+
+        if (error) throw error;
+        res.status(201).json({ message: 'IBAN adicionado com sucesso!', data });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
 
 module.exports = app;
