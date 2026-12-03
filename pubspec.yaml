@@ -1,0 +1,79 @@
+name: multicaixa
+description: "MCX Express - Trabalho Académico"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^22.3.1  
+
+   
+  mobile_scanner: ^7.4.2
+  http: ^1.6.0
+  google_fonts: ^8.2.1 
+  pdf: ^3.13.1
+  printing: ^5.15.1
+  intl: ^0.20.3
+  path_provider: ^2.1.6
+  share_plus: ^13.3.0
+  pdfx: ^2.11.0 
+  image_picker: ^1.0.7
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4 
+
+flutter_icons:
+  image_path: "assets/icone.app.png.png"
+  android: true
+  ios: true
+
+flutter:
+  uses-material-design: true
+ 
+
+ 
+  assets:
+     
+
+    - assets/logo.topo.completo.png.png
+    - assets/cartao.bpc.png.png
+    - assets/cartao.sol.png.jpeg
+    - assets/cartao.atlantico.jpeg
+    - assets/logo.bpc.png.png
+    - assets/logo.sol.png.png
+    - assets/icone.app.png.png
+    - assets/icone.email.png.jpg
+    - assets/icone.partilhar.png.jpg
+    - assets/iban.png.png
+    - assets/movimentos.png.png
+    - assets/saldos.png.png
+    - assets/icone.olho.png.jpg
+    - assets/modelo_comprovativo.pdf.pdf
+    - assets/icones/
+    - assets/transferencia_entre_cartoes.png.jpeg
+    - assets/transferencias_iban.png.jpg
+    - assets/transferencias_express.png.jpg
+    - assets/icone_compras.png.jpeg
+    - assets/favoritos.png.jpeg
+    - assets/modelo_comprovativo.bpc.pdf.pdf
+    - assets/Montserrat/
+    - assets/Montserrat/static/
+    - assets/Montserrat-Light.ttf
+    - assets/Montserrat-Regular.ttf
+
+
+fonts:
+    - family: Montserrat
+      fonts:
+        - asset: assets/Montserrat-Light.ttf
+          weight: 300
+        - asset: assets/Montserrat-Regular.ttf
+          weight: 400
