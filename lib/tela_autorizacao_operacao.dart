@@ -27,15 +27,15 @@ class _TelaAutorizacaoOperacaoState extends State<TelaAutorizacaoOperacao> {
     _gerarCodigoAutomatico();
   }
 
-  // Gera um código aleatório de 11 letras minúsculas (formato: waghldgkvdf) após 5 segundos
+  // Gera um código aleatório de 8 caracteres (letras minúsculas e números) após 5 segundos
   Future<void> _gerarCodigoAutomatico() async {
-    await Future.delayed(const Duration(seconds: 5));
+    await Future.delayed(const Duration(seconds: 6));
     if (!mounted) return;
 
-    const letras = 'abcdefghijklmnopqrstuvwxyz';
+    const letras = 'abcdefghijklmnopqrstuvwxyz1234567890';
     final random = Random();
     final String codigoGerado = List.generate(
-      11,
+      8,
       (_) => letras[random.nextInt(letras.length)],
     ).join();
 
@@ -148,11 +148,11 @@ class _TelaAutorizacaoOperacaoState extends State<TelaAutorizacaoOperacao> {
               autofillHints: const [AutofillHints.oneTimeCode],
               onChanged: (_) => setState(() {}),
               inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[a-z]')),
+                FilteringTextInputFormatter.allow(RegExp(r'[a-z0-9]')),
                 _BloquearDigitacaoManualFormatter(),
               ],
               textAlign: TextAlign.center,
-              maxLength: 11,
+              maxLength: 8,
               style: const TextStyle(
                 fontSize: 16,
                 letterSpacing: 4,
@@ -205,7 +205,7 @@ class _TelaAutorizacaoOperacaoState extends State<TelaAutorizacaoOperacao> {
                   ),
                 ),
                 onPressed: () {
-                  if (_codigoController.text.trim().length != 11) {
+                  if (_codigoController.text.trim().length != 8) {
                     return;
                   }
 

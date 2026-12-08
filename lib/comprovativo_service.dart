@@ -8,6 +8,20 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
 class ComprovativoService {
+  // Função auxiliar isolada para remover acentos e caracteres especiais
+  static String _removerAcentos(String input) {
+    const comAcentos =
+        'ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝÞßàáâãäåçèéêëìíîïñòóôõöùúûüýþÿ';
+    const semAcentos =
+        'AAAAAACEEEEIIIINOOOOOUUUUYThsaaaaaaceeeeiiiinooooouuuuythy';
+
+    String resultado = input;
+    for (int i = 0; i < comAcentos.length; i++) {
+      resultado = resultado.replaceAll(comAcentos[i], semAcentos[i]);
+    }
+    return resultado;
+  }
+
   static pw.Document _criarDocumentoComMetadados({DateTime? dataEmissao}) {
     const String padding =
         'EMIS_MULTICAIXA_EXPRESS_VALIDATION_TOKEN_HASH_SECURE_TRANSACTION_LOG_DATA_PADDING_BUFFER_BYTES_';
@@ -58,10 +72,12 @@ class ComprovativoService {
     final String dataHoraFormatada =
         '${dataOperacaoAjustada.day.toString().padLeft(2, '0')}-${dataOperacaoAjustada.month.toString().padLeft(2, '0')}-${dataOperacaoAjustada.year} ${dataOperacaoAjustada.hour.toString().padLeft(2, '0')}:${dataOperacaoAjustada.minute.toString().padLeft(2, '0')}:${dataOperacaoAjustada.second.toString().padLeft(2, '0')}';
 
-    final String destinatario =
-        (dados['beneficiario'] ?? dados['destinatario'] ?? dados['nome'] ?? '-')
-            .toString()
-            .toUpperCase();
+    // Destinatário limpo de acentos e caracteres especiais indesejados
+    final String destinatario = _removerAcentos(
+      (dados['beneficiario'] ?? dados['destinatario'] ?? dados['nome'] ?? '-')
+          .toString()
+          .toUpperCase(),
+    );
 
     final String iban =
         (dados['iban'] ?? dados['ibanDestino'] ?? '-').toString();
@@ -74,8 +90,10 @@ class ComprovativoService {
         .trim();
 
     final String montanteFormatado = '$rawValor Kz';
-    final String comissao = (dados['comissao'] ?? '-').toString();
-    final String imposto = (dados['imposto'] ?? '-').toString();
+    final String comissao =
+        _removerAcentos((dados['comissao'] ?? '-').toString());
+    final String imposto =
+        _removerAcentos((dados['imposto'] ?? '-').toString());
     final String totalFormatado = '$rawValor Kz';
 
     // Cores fiéis
@@ -108,7 +126,7 @@ class ComprovativoService {
                       'Data: $horaAssinaturaStr WAT',
                       style: const pw.TextStyle(
                           fontSize: 6, color: PdfColors.black),
-                    ), // <-- Parêntese fechado corretamente aqui
+                    ),
                   ],
                 ),
               ),
@@ -312,15 +330,12 @@ class ComprovativoService {
   }
 
   static String _gerarIdTransacaoRastreavel() {
-    // 1. Pega os últimos 6 dígitos do timestamp atual (segundos desde 1970)
     final int tempo = DateTime.now().millisecondsSinceEpoch;
     String parteTempo = tempo.toString().substring(tempo.toString().length - 6);
 
-    // 2. Gera 2 dígitos aleatórios para completar os 8
     final random = Random();
     String parteRandom = (random.nextInt(100)).toString().padLeft(2, '0');
 
-    // Resultado Final: 8 dígitos (6 do tempo + 2 aleatórios)
     return '$parteTempo$parteRandom';
   }
 
@@ -335,8 +350,6 @@ class ComprovativoService {
         dados: dados, dataOperacao: agora, numTransacao: numTransacao);
     final bytes = await pdfDoc.save();
 
-    // Formatação estrita do nome:
-    // comprovativo_YYYYMMDD_HHMMSS_NUMERO11DIGITOS.pdf
     final String ano = agora.year.toString();
     final String mes = agora.month.toString().padLeft(2, '0');
     final String dia = agora.day.toString().padLeft(2, '0');

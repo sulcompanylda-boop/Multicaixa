@@ -138,11 +138,16 @@ class ConfigApp {
     CartaoModel(
       id: 'Cartão EMPRESA',
       numeroCartao: '500294******5788',
-      saldoDisponivel: 120456000.45,
-      saldoContabilistico: 120456000.45,
-      saldoAutorizado: 120456000.45,
+      saldoDisponivel: 96456000.45,
+      saldoContabilistico: 96456000.45,
+      saldoAutorizado: 96456000.45,
       iban: 'AO06.0010.0112.0215.2198.0116.7',
       listaMovimentos: [
+        MovimentosModel(
+          data: "02-12-2026",
+          descricao: "TRF HBMB p/ ***",
+          montante: "-2.600.000,00",
+        ),
         MovimentosModel(
           data: "17-09-2026",
           descricao: "ATM-TRF para 00**",
@@ -231,9 +236,9 @@ class ConfigApp {
     CartaoModel(
       id: 'Cartão compras casa',
       numeroCartao: '500294******3344',
-      saldoDisponivel: 19080000.40,
-      saldoContabilistico: 19080000.40,
-      saldoAutorizado: 19080000.40,
+      saldoDisponivel: 8580000.40,
+      saldoContabilistico: 8580000.40,
+      saldoAutorizado: 8580000.40,
       iban: 'AO06.0055.0000.3138.2426.1014.8',
       listaMovimentos: [],
     ),

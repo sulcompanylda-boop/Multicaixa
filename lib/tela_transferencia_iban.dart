@@ -4,6 +4,7 @@ import 'tela_confirmacao_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'tela_erro_iban.dart';
 import 'config.dart';
+import 'spinner_carregamento.dart';
 
 class TelaTransferenciaIBAN extends StatefulWidget {
   const TelaTransferenciaIBAN({super.key});
@@ -36,7 +37,10 @@ class _TelaTransferenciaIBANState extends State<TelaTransferenciaIBAN> {
     'AO06004000002046781110075': 'GRUPO IMACI COMERCIO GERAL IMP E EXP LDA',
     'AO06004400002198312710185': 'SOCIEDADE SIX AND SEVEN LDA NOVO HOTEL',
     'AO06004000006515340510132': 'DEIRO JAMBA DA SILVEIRA',
-    'AO06004000006037603110234': 'DOMINGOS MONTEIRO SACHILOMBO',
+    'AO06000600003923798130122': 'BRAÚLIO CÉSAR PINHO DE CARVALHO',
+    'AO06006600000970940710186': 'MING CHIH CHEN',
+    'AO06004400002586886610103': 'MING CHIH CHEN',
+    'AO06005500009627956810139': 'MOAMED ABDALLAHI BAHA',
     'AO06004000005557077910160': 'CHIK CHIK GESTAO HOTEIS LDA'
   };
 
@@ -118,7 +122,7 @@ class _TelaTransferenciaIBANState extends State<TelaTransferenciaIBAN> {
         TextSelection.fromPosition(TextPosition(offset: formatado.length));
   }
 
-  void _enviar() {
+  Future<void> _enviar() async {
     if (_ctrlIbanNumeros.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Preencha o IBAN')),
@@ -141,6 +145,10 @@ class _TelaTransferenciaIBANState extends State<TelaTransferenciaIBAN> {
       );
       return;
     }
+
+    await mostrarSpinner(context, segundos: 7);
+
+    if (!mounted) return;
 
     String ibanCompleto = 'AO06.${_ctrlIbanNumeros.text}';
 
